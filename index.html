@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>AgriSmart AI — Smart Farming Dashboard</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN / SIGNUP ================= -->
+
+<div id="authScreen" class="auth-screen">
+
+  <div class="auth-card">
+
+    <h1>🌿 AgriSmart AI</h1>
+    <p>Smart Farming | Better Tomorrow</p>
+
+    <h2 id="authTitle">Farmer Login</h2>
+
+    <div id="registerNameBox" hidden>
+      <label>Full Name</label>
+      <input id="registerName" type="text" placeholder="Enter your full name">
+    </div>
+
+    <label>Email Address</label>
+    <input id="authEmail" type="email" placeholder="Enter your email">
+
+    <label>Password</label>
+    <input id="authPassword" type="password" placeholder="Enter your password">
+
+    <button id="authSubmitBtn" type="button">Login</button>
+
+<p class="forgot-password-row">
+  <button id="forgotPasswordBtn" type="button">
+    Forgot Password?
+  </button>
+</p>
+
+
+    <p id="authMessage"></p>
+
+    <p>
+      <span id="authSwitchText">Don't have an account?</span>
+      <button id="authSwitchBtn" type="button">Sign Up</button>
+    </p>
+
+  </div>
+
+</div>
+
+
+  <div class="app">
+
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar" id="sidebar">
+
+      <div class="brand">
+
+        <div class="brand-mark">🌿</div>
+
+        <div>
+          <h1>AgriSmart <span>AI</span></h1>
+          <p>Smart Farming <b>|</b> Better Tomorrow</p>
+        </div>
+
+      </div>
+
+
+      <nav class="nav">
+
+        <a class="nav-item active" href="#dashboard">
+          <span>⌂</span> Dashboard
+        </a>
+
+        <a class="nav-item" href="#disease">
+          <span>🌱</span> Crop Disease Detection
+        </a>
+
+        <a class="nav-item" href="#crop">
+          <span>🌾</span> Crop Recommendation
+        </a>
+
+        <a class="nav-item" href="#irrigation">
+          <span>💧</span> Irrigation Recommendation
+        </a>
+
+        <a class="nav-item" href="#fertilizer">
+          <span>🧪</span> Fertilizer Recommendation
+        </a>
+
+        <a class="nav-item" href="#weather">
+          <span>☁</span> Weather
+        </a>
+
+        <a class="nav-item" href="#records">
+          <span>▤</span> My Records
+        </a>
+
+        <a class="nav-item" href="#assistant">
+          <span>💬</span> AI Assistant
+        </a>
+
+        <a class="nav-item" href="#add-crop">
+          <span>➕</span> Add New Crop
+        </a>
+
+      </nav>
+
+
+      <div class="sidebar-footer">
+
+        <div class="field-art">🚜</div>
+
+        <p>
+          Healthy Crops<br>
+          Happy Farmers<br>
+          <strong>A Greener Future</strong>
+        </p>
+
+      </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+      <!-- ================= TOPBAR ================= -->
+
+      <header class="topbar">
+
+        <button class="menu-btn" id="menuBtn">
+          ☰
+        </button>
+
+
+        <div class="search">
+
+          <span>⌕</span>
+
+          <input
+            id="searchInput"
+            placeholder="Search..."
+          >
+
+        </div>
+
+<div class="language-selector">
+  <select id="appLanguage" aria-label="Select dashboard language">
+    <option value="en" selected>English</option>
+    <option value="ur">اردو</option>
+  </select>
+</div>
+
+
+
+        <div class="top-actions">
+
+          <button
+            class="icon-btn"
+            title="Notifications"
+          >
+            🔔
+            <i>2</i>
+          </button>
+
+
+          <div class="profile">
+
+            <div class="avatar">
+              👨🏽‍🌾
+            </div>
+
+            <div>
+              <strong>Ali Khan</strong>
+              <small>Farmer</small>
+            </div>
+
+            <span>⌄</span>
+            <button
+  type="button"
+  id="logoutBtn"
+  class="logout-btn"
+>
+  Logout
+</button>
+
+          </div>
+
+        </div>
+
+      </header>
+
+
+      <!-- ================= DASHBOARD ================= -->
+
+      <section
+        class="content"
+        id="dashboard"
+      >
+
+
+        <!-- Welcome -->
+
+        <div class="welcome">
+
+          <div>
+
+            <h2>
+              Welcome,
+              <span>Ali Khan!</span>
+            </h2>
+
+            <p>
+              Let's make your farming smarter with AI.
+            </p>
+
+          </div>
+
+
+          <div class="farmer-visual">
+            👨🏽‍🌾
+          </div>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+
+          <!-- ================= LEFT COLUMN ================= -->
+
+          <div class="left-column">
+
+
+            <!-- Statistics -->
+
+            <div class="stat-grid">
+
+              <div class="stat-card green">
+                <div class="stat-icon">🌿</div>
+                <div>
+                  <small>Total Crops</small>
+                  <strong id="totalCropsCount">0</strong>
+                  <a href="#records">View Details →</a>
+                </div>
+              </div>
+
+              <div class="stat-card blue">
+                <div class="stat-icon">✅</div>
+                <div>
+                  <small>Healthy Crops</small>
+                  <strong id="healthyCropsCount">0</strong>
+                  <a href="#records">View Details →</a>
+                </div>
+              </div>
+
+              <div class="stat-card red">
+                <div class="stat-icon">⚠️</div>
+                <div>
+                  <small>Needs Attention</small>
+                  <strong id="attentionCropsCount">0</strong>
+                  <a href="#records">View Details →</a>
+                </div>
+              </div>
+
+              <div class="stat-card yellow">
+                <div class="stat-icon">🧪</div>
+                <div>
+                  <small>Disease Reports</small>
+                  <strong>1</strong>
+                  <a href="#disease">View Details →</a>
+                </div>
+              </div>
+
+            </div>
+
+
+
+
+            <!-- Recent Activity + My Crops -->
+
+            <div class="two-col">
+
+
+              <!-- Recent Activity -->
+
+              <section class="panel">
+
+                <div class="panel-head">
+
+                  <h3>
+                    Recent Activity
+                  </h3>
+
+                  <a href="#records">
+                    View All →
+                  </a>
+
+                </div>
+
+
+                <div class="activity">
+
+
+                  <div>
+
+                    <span class="round green-bg">
+                      🌿
+                    </span>
+
+                    <p>
+
+                      <b>
+                        Disease Detected
+                      </b>
+
+                      <small>
+                        Tomato leaf has early blight disease.
+                      </small>
+
+                    </p>
+
+                    <time>
+                      2 hours ago
+                    </time>
+
+                  </div>
+
+
+                  <div>
+
+                    <span class="round blue-bg">
+                      💧
+                    </span>
+
+                    <p>
+
+                      <b>
+                        Irrigation Recommendation
+                      </b>
+
+                      <small>
+                        For your wheat crop, 25 mm water is required.
+                      </small>
+
+                    </p>
+
+                    <time>
+                      5 hours ago
+                    </time>
+
+                  </div>
+
+
+                  <div>
+
+                    <span class="round yellow-bg">
+                      🧪
+                    </span>
+
+                    <p>
+
+                      <b>
+                        Fertilizer Suggestion
+                      </b>
+
+                      <small>
+                        Use DAP (18-46-0) for better yield.
+                      </small>
+
+                    </p>
+
+                    <time>
+                      1 day ago
+                    </time>
+
+                  </div>
+
+
+                  <div>
+
+                    <span class="round green-bg">
+                      🌱
+                    </span>
+
+                    <p>
+
+                      <b>
+                        Crop Recommendation
+                      </b>
+
+                      <small>
+                        Maize is suitable for your soil and weather conditions.
+                      </small>
+
+                    </p>
+
+                    <time>
+                      1 day ago
+                    </time>
+
+                  </div>
+
+
+                  <div>
+
+                    <span class="round weather-bg">
+                      🌤️
+                    </span>
+
+                    <p>
+
+                      <b>
+                        Weather Update
+                      </b>
+
+                      <small>
+                        Rain expected in next 3 days.
+                      </small>
+
+                    </p>
+
+                    <time>
+                      1 day ago
+                    </time>
+
+                  </div>
+
+
+                </div>
+
+              </section>
+
+
+              <!-- My Crops -->
+
+              <section class="panel">
+
+                <div class="panel-head">
+
+                  <h3>
+                    My Crops
+                  </h3>
+
+                  <a href="#records">
+                    View All →
+                  </a>
+
+                </div>
+
+
+                <!-- BACKEND CROPS WILL APPEAR HERE -->
+
+                <div class="crop-list">
+
+
+                  <div class="crop">
+
+                    <div class="crop-img wheat">
+                      🌾
+                    </div>
+
+                    <div>
+
+                      <b>Wheat</b>
+
+                      <small>
+                        Area: 2 Acres
+                      </small>
+
+                      <small>
+                        Stage: Vegetative
+                      </small>
+
+                    </div>
+
+                    <em>
+                      Healthy
+                    </em>
+
+                  </div>
+
+
+                  <div class="crop">
+
+                    <div class="crop-img tomato">
+                      🍅
+                    </div>
+
+                    <div>
+
+                      <b>Tomato</b>
+
+                      <small>
+                        Area: 1 Acre
+                      </small>
+
+                      <small>
+                        Stage: Flowering
+                      </small>
+
+                    </div>
+
+                    <em class="warning">
+                      Check Disease
+                    </em>
+
+                  </div>
+
+
+                  <div class="crop">
+
+                    <div class="crop-img maize">
+                      🌽
+                    </div>
+
+                    <div>
+
+                      <b>Maize</b>
+
+                      <small>
+                        Area: 2 Acres
+                      </small>
+
+                      <small>
+                        Stage: Early Growth
+                      </small>
+
+                    </div>
+
+                    <em>
+                      Healthy
+                    </em>
+
+                  </div>
+
+
+                </div>
+
+              </section>
+
+
+            </div>
+
+
+            <!-- Quick Actions -->
+
+            <section class="panel quick-panel">
+
+              <div class="panel-head">
+
+                <h3>
+                  Quick Actions
+                </h3>
+
+              </div>
+
+
+              <div class="quick-actions">
+
+
+                <button
+                  onclick="location.hash='disease'"
+                >
+                  🌿
+                  <span>
+                    Detect Disease
+                  </span>
+                </button>
+
+
+                <button
+                  onclick="location.hash='crop'"
+                >
+                  🌱
+                  <span>
+                    Get Crop Recommendation
+                  </span>
+                </button>
+
+
+                <button
+                  onclick="location.hash='irrigation'"
+                >
+                  💧
+                  <span>
+                    Get Irrigation Plan
+                  </span>
+                </button>
+
+
+                <button
+                  onclick="location.hash='fertilizer'"
+                >
+                  🧪
+                  <span>
+                    Get Fertilizer Suggestion
+                  </span>
+                </button>
+
+
+                <button
+                  onclick="location.hash='add-crop'"
+                >
+                  ➕
+                  <span>
+                    Add New Crop
+                  </span>
+                </button>
+
+
+              </div>
+
+            </section>
+
+
+          </div>
+
+
+          <!-- ================= RIGHT COLUMN ================= -->
+
+          <aside class="right-column">
+
+
+            <!-- Weather -->
+
+            <section class="weather-card">
+
+              <h3>
+                Current Weather
+              </h3>
+
+              <p>
+                📍 Lahore, Pakistan
+              </p>
+
+
+              <div class="weather-main">
+
+                <span>
+                  🌤️
+                </span>
+
+                <strong>
+                  28°C
+                </strong>
+
+                <small>
+                  Partly Cloudy
+                </small>
+
+              </div>
+
+
+              <div class="weather-meta">
+
+                <span>
+                  💧
+                  <b>Humidity</b>
+                  <strong>65%</strong>
+                </span>
+
+                <span>
+                  💨
+                  <b>Wind</b>
+                  <strong>12 km/h</strong>
+                </span>
+
+              </div>
+
+
+              <div class="forecast">
+
+                <div>
+                  ☀️
+                  <b>Today</b>
+                  <small>28° / 18°</small>
+                </div>
+
+                <div>
+                  🌥️
+                  <b>Thu</b>
+                  <small>30° / 20°</small>
+                </div>
+
+                <div>
+                  ☀️
+                  <b>Fri</b>
+                  <small>32° / 21°</small>
+                </div>
+
+              </div>
+
+            </section>
+
+
+            <!-- AI Assistant -->
+
+            <section
+              class="assistant-card"
+              id="assistant"
+            >
+
+              <div class="assistant-head">
+
+                <span>
+                  🤖
+                </span>
+
+                <div>
+
+                  <h3>
+                    AI Agriculture Assistant
+                  </h3>
+
+                  <small>
+                    Ask your farming questions
+                  </small>
+
+                </div>
+
+              </div>
+
+
+              <div
+                class="chat"
+                id="chat"
+              >
+
+                <div class="msg user">
+                  Meri wheat ki leaves yellow ho rahi hain, kya karun?
+                </div>
+
+
+                <div class="msg bot">
+
+                  Yeh wheat ki leaves yellow hone ki wajah nitrogen ki kami, pani ki zyada kami ya kisi disease ki wajah se ho sakti hai.
+
+                  <br><br>
+
+                  <b>1.</b>
+                  Soil test karein N level check karein.
+
+                  <br>
+
+                  <b>2.</b>
+                  Agar nitrogen kam hai to urea ka istemal karein.
+
+                  <br>
+
+                  <b>3.</b>
+                  Zyada pani na dein, drainage ka intezam karein.
+
+                  <br><br>
+
+                  Agar leaves par daag ya spots hain to leaf blight disease bhi ho sakti hai.
+
+                </div>
+
+              </div>
+
+
+              <div class="voice-controls">
+
+  <select id="voiceLanguage" title="Select voice language">
+    <option value="en-US">English</option>
+    <option value="ur-PK">Urdu</option>
+    <option value="hi-IN">Hindi</option>
+    <option value="pa-IN">Punjabi</option>
+    <option value="ar-SA">Arabic</option>
+    <option value="bn-BD">Bengali</option>
+    <option value="fr-FR">French</option>
+    <option value="es-ES">Spanish</option>
+    <option value="de-DE">German</option>
+    <option value="zh-CN">Chinese</option>
+    <option value="tr-TR">Turkish</option>
+    <option value="ru-RU">Russian</option>
+    <option value="pt-PT">Portuguese</option>
+    <option value="it-IT">Italian</option>
+    <option value="ja-JP">Japanese</option>
+  </select>
+
+</div>
+
+<div class="chat-input">
+
+  <button id="micBtn" type="button" title="Speak your question">
+    🎙️
+  </button>
+
+  <input
+    id="chatInput"
+    placeholder="Type or speak your question..."
+  >
+
+  <button id="sendBtn" type="button">
+    ➤
+  </button>
+
+</div>
+
+<div class="voice-output">
+
+  <button id="speakBtn" type="button">
+    🔊 Listen to AI Answer
+  </button>
+
+  <button id="stopSpeakBtn" type="button">
+    ⏹ Stop
+  </button>
+
+  <small id="voiceStatus"></small>
+
+</div>
+            </section>
+
+
+          </aside>
+
+
+        </div>
+
+      </section>
+
+
+     <!-- ================= DISEASE DETECTION ================= -->
+<section class="demo-section" id="disease">
+
+  <div class="section-title">
+    <h2>🌿 Crop Health Analysis</h2>
+    <p>Choose your analysis mode and upload the required files.</p>
+  </div>
+
+  <div class="tool-card">
+
+    <label for="analysisMode">Select Analysis Mode</label>
+
+    <select id="analysisMode">
+      <option value="disease_only">Disease Only</option>
+      <option value="complete_health">Complete Crop Health Analysis</option>
+    </select>
+
+    <p id="modeHelp">
+      Upload a crop leaf image to identify the crop and possible disease.
+    </p>
+
+    <label for="leafInput">Upload Crop Leaf Image</label>
+    <input
+      type="file"
+      id="leafInput"
+      accept="image/jpeg,image/png,image/webp"
+    >
+
+    <div id="preview"></div>
+
+    <div id="soilReportBox" hidden>
+
+      <label for="soilReportInput">
+        Upload Soil Test Report (PDF or Image)
+      </label>
+
+      <input
+        type="file"
+        id="soilReportInput"
+        accept=".pdf,image/jpeg,image/png,image/webp"
+      >
+
+      <p>
+        Soil report should contain available Nitrogen (N),
+        Phosphorus (P) and Potassium (K) values.
+      </p>
+
+    </div>
+
+    <button class="primary" id="detectBtn">
+      Analyze Crop
+    </button>
+
+    <div id="diseaseResult" class="result"></div>
+
+  </div>
+
+</section>
+
+
+  
+<!-- ================= CROP RECOMMENDATION ================= -->
+
+<section
+  class="demo-section"
+  id="crop"
+>
+
+  <div class="section-title">
+
+    <h2>
+      🌱 AI Crop Recommendation
+    </h2>
+
+    <p>
+      Enter your soil and weather conditions to get an AI-based crop recommendation.
+    </p>
+
+  </div>
+
+  <div class="form-grid">
+
+    <label>
+      Nitrogen (N)
+      <input
+        id="n"
+        type="number"
+        min="0"
+        max="200"
+        step="any"
+        value="90"
+        placeholder="Enter nitrogen"
+      >
+    </label>
+
+    <label>
+      Phosphorus (P)
+      <input
+        id="p"
+        type="number"
+        min="0"
+        max="200"
+        step="any"
+        value="42"
+        placeholder="Enter phosphorus"
+      >
+    </label>
+
+    <label>
+      Potassium (K)
+      <input
+        id="k"
+        type="number"
+        min="0"
+        max="200"
+        step="any"
+        value="43"
+        placeholder="Enter potassium"
+      >
+    </label>
+
+    <label>
+      Temperature (°C)
+      <input
+        id="temperature"
+        type="number"
+        step="any"
+        value="25"
+        placeholder="Enter temperature"
+      >
+    </label>
+
+    <label>
+      Humidity (%)
+      <input
+        id="humidity"
+        type="number"
+        min="0"
+        max="100"
+        step="any"
+        value="80"
+        placeholder="Enter humidity"
+      >
+    </label>
+
+    <label>
+      Soil pH
+      <input
+        id="ph"
+        type="number"
+        min="0"
+        max="14"
+        step="0.1"
+        value="6.5"
+        placeholder="Enter soil pH"
+      >
+    </label>
+
+
+    <label>
+      Rainfall (mm)
+      <input
+        id="rainfall"
+        type="number"
+        min="0"
+        step="any"
+        value="200"
+        placeholder="Enter rainfall"
+      >
+    </label>
+
+    <label>
+      Irrigation Source
+      <select id="irrigation" required>
+        <option value="">Select irrigation source</option>
+        <option value="canal">Canal Water</option>
+        <option value="tubewell">Tube Well</option>
+        <option value="barani">Barani (Rain-fed)</option>
+      </select>
+    </label>
+
+  </div>
+
+  <button
+    class="primary"
+    id="cropBtn"
+    type="button"
+  >
+
+    🌱 Get AI Crop Recommendation
+  </button>
+
+  <div
+    id="cropResult"
+    class="result"
+  ></div>
+
+</section>
+
+
+
+     
+<!-- ================= IRRIGATION ================= -->
+
+<section class="demo-section" id="irrigation">
+
+  <div class="section-title">
+    <h2>💧 Irrigation Recommendation</h2>
+    <p>Get irrigation advice based on your crop and water source.</p>
+  </div>
+
+  <div class="form-grid">
+
+    <label>
+      Crop
+      <select id="cropType">
+        <option value="Wheat">Wheat</option>
+        <option value="Rice">Rice</option>
+        <option value="Cotton">Cotton</option>
+        <option value="Sugarcane">Sugarcane</option>
+        <option value="Tomato">Tomato</option>
+        <option value="Maize">Maize</option>
+      </select>
+    </label>
+
+    <label>
+      Irrigation Source
+      <select id="waterSource">
+        <option value="">Select water source</option>
+        <option value="canal">Canal Water</option>
+        <option value="tubewell">Tube Well</option>
+        <option value="barani">Barani (Rain-fed)</option>
+      </select>
+    </label>
+
+  </div>
+
+  <button class="primary" id="waterBtn">
+    Get Irrigation Advice
+  </button>
+
+  <div id="waterResult" class="result"></div>
+
+</section>
+
+
+      
+<!-- ================= FERTILIZER ================= -->
+
+<section class="demo-section" id="fertilizer">
+
+  <div class="section-title">
+    <h2>🧪 Fertilizer Recommendation</h2>
+    <p>Get fertilizer guidance based on your crop and soil nutrients.</p>
+  </div>
+
+  <div class="form-grid">
+
+    <label>
+      Crop
+      <select id="fertCrop">
+        <option value="Wheat">Wheat</option>
+        <option value="Rice">Rice</option>
+        <option value="Cotton">Cotton</option>
+        <option value="Sugarcane">Sugarcane</option>
+        <option value="Tomato">Tomato</option>
+        <option value="Maize">Maize</option>
+      </select>
+    </label>
+
+    <label>
+      Growth Stage
+      <select id="fertStage">
+        <option value="Seedling">Seedling</option>
+        <option value="Vegetative">Vegetative</option>
+        <option value="Flowering">Flowering</option>
+        <option value="Maturity">Maturity</option>
+      </select>
+    </label>
+
+    <label>
+      Nitrogen (N)
+      <input id="fertN" type="number" min="0" max="200" value="90">
+    </label>
+
+    <label>
+      Phosphorus (P)
+      <input id="fertP" type="number" min="0" max="200" value="42">
+    </label>
+
+    <label>
+      Potassium (K)
+      <input id="fertK" type="number" min="0" max="200" value="43">
+    </label>
+
+  </div>
+
+  <button class="primary" id="fertBtn">
+    Generate Fertilizer Advice
+  </button>
+
+  <div id="fertResult" class="result"></div>
+
+</section>
+
+
+     
+<!-- ================= WEATHER ================= -->
+
+<section class="demo-section" id="weather">
+
+  <div class="section-title">
+    <h2>☀️ Live Weather</h2>
+    <p>Check current weather conditions for your city.</p>
+  </div>
+
+  <div class="tool-card">
+
+    <label for="weatherCity">Enter City Name</label>
+
+    <input
+      type="text"
+      id="weatherCity"
+      value="Layyah"
+      placeholder="Enter city name"
+    >
+
+    <button class="primary" id="weatherBtn">
+      Get Live Weather
+    </button>
+
+    <div id="weatherResult" class="result">
+      Enter your city and click Get Live Weather.
+    </div>
+
+  </div>
+
+</section>
+
+
+
+      <!-- ================= ADD NEW CROP ================= -->
+
+      <section
+        class="demo-section"
+        id="add-crop"
+      >
+
+        <div class="section-title">
+
+          <h2>
+            🌱 Add New Crop
+          </h2>
+
+          <p>
+            Add your crop information to your AgriSmart AI records.
+          </p>
+
+        </div>
+
+
+        <div class="tool-card">
+
+
+          <div class="form-grid">
+
+
+            <label>
+
+              Crop Name
+
+              <input
+                id="newCropName"
+                type="text"
+                placeholder="e.g. Wheat"
+              >
+
+            </label>
+
+
+            <label>
+
+              Area (Acres)
+
+              <input
+                id="newCropArea"
+                type="number"
+                min="0"
+                step="0.1"
+                placeholder="e.g. 5"
+              >
+
+            </label>
+
+
+            <label>
+
+              Growth Stage
+
+              <select id="newCropStage">
+
+                <option value="Seedling">
+                  Seedling
+                </option>
+
+                <option value="Early Growth">
+                  Early Growth
+                </option>
+
+                <option value="Vegetative">
+                  Vegetative
+                </option>
+
+                <option value="Flowering">
+                  Flowering
+                </option>
+
+                <option value="Growing">
+                  Growing
+                </option>
+
+                <option value="Harvesting">
+                  Harvesting
+                </option>
+
+              </select>
+
+            </label>
+
+
+            <label>
+
+              Status
+
+              <select id="newCropStatus">
+
+                <option value="Healthy">
+                  Healthy
+                </option>
+
+                <option value="Check Disease">
+                  Check Disease
+                </option>
+
+                <option value="Needs Attention">
+                  Needs Attention
+                </option>
+
+              </select>
+
+            </label>
+
+
+          </div>
+
+
+          <button
+            class="primary"
+            id="addCropBtn"
+          >
+            ➕ Add Crop
+          </button>
+
+
+          <div
+            id="addCropResult"
+            class="result"
+          ></div>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- ================= RECORDS ================= -->
+
+      <section
+        class="demo-section"
+        id="records"
+      >
+
+        <div class="section-title">
+
+          <h2>
+            📋 My Records
+          </h2>
+
+          <p>
+            Your farming activity stored in the browser.
+          </p>
+
+        </div>
+
+
+        <div
+          class="tool-card"
+          id="recordsBox"
+        ></div>
+
+      </section>
+
+
+    </main>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
